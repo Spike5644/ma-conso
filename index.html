@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Conso - Suivi d'alcool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>Ma Conso</h1>
+            <p class="subtitle">Ton suivi d'alcool intelligent</p>
+        </header>
+
+        <!-- Profil rapide -->
+        <section class="profile-bar" id="profileBar">
+            <div class="profile-fields">
+                <div class="field">
+                    <label for="weight">Poids</label>
+                    <div class="input-group">
+                        <input type="number" id="weight" value="70" min="30" max="200">
+                        <span class="unit">kg</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Sexe</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" data-sex="homme" id="btnHomme">Homme</button>
+                        <button class="toggle-btn" data-sex="femme" id="btnFemme">Femme</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Estomac</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn" data-stomach="vide" id="btnVide">Vide</button>
+                        <button class="toggle-btn active" data-stomach="plein" id="btnPlein">Plein</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAC Gauge -->
+        <section class="bac-section">
+            <div class="gauge-container">
+                <div class="gauge">
+                    <svg viewBox="0 0 200 120" class="gauge-svg">
+                        <defs>
+                            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#4ade80"/>
+                                <stop offset="25%" style="stop-color:#facc15"/>
+                                <stop offset="50%" style="stop-color:#f97316"/>
+                                <stop offset="75%" style="stop-color:#ef4444"/>
+                                <stop offset="100%" style="stop-color:#7c1d1d"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#2a2a3e" stroke-width="16" stroke-linecap="round"/>
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGradient)" stroke-width="16" stroke-linecap="round"
+                              stroke-dasharray="251.2" stroke-dashoffset="251.2" id="gaugeArc"/>
+                        <!-- Needle -->
+                        <line x1="100" y1="100" x2="100" y2="30" stroke="#fff" stroke-width="3" stroke-linecap="round" id="gaugeNeedle"
+                              transform="rotate(-90, 100, 100)"/>
+                        <circle cx="100" cy="100" r="6" fill="#fff"/>
+                    </svg>
+                </div>
+                <div class="bac-value">
+                    <span id="bacDisplay">0.00</span>
+                    <span class="bac-unit">g/L</span>
+                </div>
+                <div class="bac-status" id="bacStatus">Sobre</div>
+                <div class="legal-info" id="legalInfo">
+                    <span class="legal-icon">&#9888;</span>
+                    <span id="legalText">Vous pouvez conduire</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Symptomes -->
+        <section class="symptoms-section" id="symptomsSection">
+            <h2>Comment tu te sens ?</h2>
+            <div class="symptoms-list" id="symptomsList">
+                <div class="symptom-card default">
+                    <span class="symptom-emoji">&#128522;</span>
+                    <span class="symptom-text">Sobre et frais !</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sélection de boisson -->
+        <section class="drinks-section">
+            <h2>Ajouter une conso</h2>
+            <div class="drinks-grid" id="drinksGrid">
+                <!-- Filled by JS -->
+            </div>
+        </section>
+
+        <!-- Boisson personnalisée -->
+        <section class="custom-drink-section" id="customDrinkSection" style="display:none;">
+            <h2 id="customDrinkTitle">Personnaliser</h2>
+            <div class="custom-form">
+                <div class="field">
+                    <label for="customName">Nom / Marque</label>
+                    <input type="text" id="customName" placeholder="Ex: Leffe Blonde">
+                </div>
+                <div class="field">
+                    <label for="customDegree">Degr&eacute; d'alcool (%)</label>
+                    <input type="number" id="customDegree" step="0.1" min="0" max="96" value="5">
+                </div>
+                <div class="field">
+                    <label for="customVolume">Volume (cl)</label>
+                    <input type="number" id="customVolume" step="1" min="1" max="200" value="25">
+                </div>
+                <div class="quantity-selector">
+                    <button class="qty-btn" id="qtyMinus">-</button>
+                    <span class="qty-display" id="qtyDisplay">1</span>
+                    <button class="qty-btn" id="qtyPlus">+</button>
+                </div>
+                <button class="btn-add" id="btnAddDrink">Ajouter</button>
+                <button class="btn-cancel" id="btnCancelDrink">Annuler</button>
+            </div>
+        </section>
+
+        <!-- Historique de la session -->
+        <section class="history-section">
+            <h2>Ta session</h2>
+            <div class="session-stats">
+                <div class="stat">
+                    <span class="stat-value" id="totalDrinks">0</span>
+                    <span class="stat-label">verres</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="totalAlcohol">0</span>
+                    <span class="stat-label">g d'alcool</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="soberTime">-</span>
+                    <span class="stat-label">sobre vers</span>
+                </div>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="empty-history">Aucune conso pour le moment</p>
+            </div>
+            <button class="btn-reset" id="btnReset" style="display:none;">Nouvelle session</button>
+        </section>
+
+        <!-- Historique par jour -->
+        <section class="daily-section">
+            <h2>Historique</h2>
+            <div class="daily-list" id="dailyList">
+                <p class="empty-history">Aucun historique</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>L'abus d'alcool est dangereux pour la sant&eacute;. &Agrave; consommer avec mod&eacute;ration.</p>
+            <p class="disclaimer">Les calculs sont des estimations. De nombreux facteurs individuels influencent l'alcool&eacute;mie r&eacute;elle.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
